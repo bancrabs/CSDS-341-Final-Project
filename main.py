@@ -1,6 +1,6 @@
 from database import get_connection
 from queries import search_interests
-
+from natural_search import natural_language_search
 
 def login():
 
@@ -215,20 +215,38 @@ def main():
 
     while True:
 
-        filters = collect_preferences()
+        print("\n==============================")
+        print("       SEARCH MENU")
+        print("==============================")
 
-        save_search(user_id, filters)
-
-        results = search_interests(filters)
-
-        print("\n1. Search again")
-        print("2. Log out")
+        print("\n1. Structured search")
+        print("2. Natural language search")
+        print("3. Log out")
 
         choice = input("\nChoose an option: ").strip()
 
-        if choice == "2":
+        if choice == "1":
+
+            # Structured search
+            filters = collect_preferences()
+
+            save_search(user_id, filters)
+
+            results = search_interests(filters)
+
+        elif choice == "2":
+
+            # Natural language search
+            natural_language_search(user_id)
+
+        elif choice == "3":
+
             print("\nYou have been logged out.")
             break
+
+        else:
+
+            print("\nInvalid choice. Please select 1, 2 or 3.")
 
 
 if __name__ == "__main__":
