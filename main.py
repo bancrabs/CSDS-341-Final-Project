@@ -232,7 +232,7 @@ def main():
 
             save_search(user_id, filters)
 
-            results = search_interests(filters)
+            results = search_interests(filters, user_id)
 
         elif choice == "2":
 

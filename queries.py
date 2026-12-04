@@ -5,7 +5,7 @@ import textwrap
 import shutil
 import html
 
-def search_interests(filters):
+def search_interests(filters, user_id):
 
     query = """
         SELECT
@@ -122,6 +122,19 @@ def search_interests(filters):
 
             cur.execute(query, params)
             results = cur.fetchall()
+
+            if results:
+                interest_id = results[0][0]
+
+                insert_query = """
+                    INSERT INTO user_interest (user_id, interest_id)
+                    VALUES (%s, %s)
+                """
+
+                cur.execute(insert_query, (user_id, interest_id))
+
+        conn.commit()
+            
 
     # Display results
     if results:
